@@ -1,1 +1,1250 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>शुभ विवाह निमंत्रण | आयुष्मान रवि कश्यप</title>
 
+  <!-- Google Fonts for Devanagari -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Rozha+One&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet" />
+
+  <!-- html2canvas for Direct PNG Page Download -->
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+  <style>
+    :root {
+      --maroon: #5e0b15;
+      --maroon-deep: #2a0409;
+      --maroon-mid: #470710;
+      --gold: #c9a227;
+      --gold-bright: #e8c662;
+      --gold-light: #f7e4ad;
+      --cream: #fffaf0;
+      --parchment: #fbf2de;
+      --ink: #2b1a16;
+      --muted: #6c4f45;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Noto Sans Devanagari', sans-serif;
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #5e0b15 0%, #34040a 52%, #1d0205 100%);
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 14px 28px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Subtle Ambient Devotional Glow */
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+      background: radial-gradient(circle, rgba(232, 198, 98, 0.16) 0%, transparent 70%);
+    }
+
+    body::before {
+      top: -110px;
+      left: -110px;
+    }
+
+    body::after {
+      bottom: -110px;
+      right: -110px;
+    }
+
+    /* Subtle Slow-Rotating Golden Lotus Mandala Behind Card */
+    .bg-mandala {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      width: min(820px, 130vw);
+      height: min(820px, 130vw);
+      opacity: 0.085;
+      pointer-events: none;
+      z-index: 0;
+      animation: spinSlow 95s linear infinite;
+    }
+
+    @keyframes spinSlow {
+      from { transform: translate(-50%, -50%) rotate(0deg); }
+      to { transform: translate(-50%, -50%) rotate(360deg); }
+    }
+
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+
+    @keyframes pageEnter {
+      from { opacity: 0; transform: translateY(10px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .font-royal {
+      font-family: 'Rozha One', serif;
+      font-weight: 400;
+      letter-spacing: 0.4px;
+    }
+
+    .font-shlok {
+      font-family: 'Tiro Devanagari Hindi', serif;
+    }
+
+    /* ================= WRAPPER & TOP 4 HINDI TABS ================= */
+    .stage {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 450px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .tab-bar {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      padding: 6px;
+      background: rgba(30, 3, 7, 0.72);
+      border: 1px solid rgba(247, 228, 173, 0.35);
+      border-radius: 14px;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    .tab-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: #f0dcc0;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 9px 6px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--gold-light);
+      background: rgba(232, 198, 98, 0.1);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, #c9a227 0%, #f1d47e 55%, #c9a227 100%);
+      color: var(--maroon-deep);
+      border-color: #fff4cf;
+      box-shadow: 0 4px 14px rgba(201, 162, 39, 0.35);
+    }
+
+    /* ================= 3D INTERACTIVE CARD SHELL ================= */
+    .card-perspective {
+      width: 100%;
+      perspective: 1200px;
+    }
+
+    .digital-card {
+      width: 100%;
+      border-radius: 18px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.22s ease, box-shadow 0.3s ease;
+      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.5);
+      overflow: hidden;
+    }
+
+    /* Golden Shimmer Sweep on Hover */
+    .digital-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        115deg,
+        transparent 28%,
+        rgba(255, 244, 207, 0.14) 48%,
+        transparent 68%
+      );
+      transform: translateX(-120%);
+      transition: transform 0.85s ease;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    .digital-card:hover::after {
+      transform: translateX(120%);
+    }
+
+    .card-page {
+      display: none;
+      padding: 12px;
+      min-height: 615px;
+      position: relative;
+      animation: pageEnter 0.38s ease;
+    }
+
+    .card-page.active {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .page-maroon {
+      background: radial-gradient(circle at top, #74101d 0%, #4b0710 55%, #2d0409 100%);
+      color: var(--cream);
+      border: 2px solid var(--gold);
+    }
+
+    .page-parchment {
+      background: var(--parchment);
+      color: var(--ink);
+      border: 2px solid var(--gold);
+    }
+
+    .page-inner {
+      flex: 1;
+      border-radius: 10px;
+      padding: 24px 20px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .page-maroon .page-inner {
+      border: 1.5px solid rgba(247, 228, 173, 0.52);
+      box-shadow: inset 0 0 0 4px rgba(42, 4, 9, 0.4), inset 0 0 0 5px rgba(201, 162, 39, 0.28);
+    }
+
+    .page-parchment .page-inner {
+      border: 3px double var(--maroon);
+      background:
+        radial-gradient(circle at top center, rgba(201, 162, 39, 0.12), transparent 55%),
+        var(--parchment);
+    }
+
+    /* Clean Corner Flourishes */
+    .corner {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border: 2.5px solid var(--gold);
+      pointer-events: none;
+    }
+    .corner.tl { top: 7px; left: 7px; border-right: none; border-bottom: none; }
+    .corner.tr { top: 7px; right: 7px; border-left: none; border-bottom: none; }
+    .corner.bl { bottom: 7px; left: 7px; border-right: none; border-top: none; }
+    .corner.br { bottom: 7px; right: 7px; border-left: none; border-top: none; }
+
+    /* ================= PAGE 1: COVER (MUKHPRISHTH) ================= */
+    .cover-content {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      flex: 1;
+      gap: 12px;
+    }
+
+    .ganesh-hero-wrap {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(247, 228, 173, 0.72);
+      background: radial-gradient(circle, rgba(232, 198, 98, 0.2) 0%, rgba(42, 4, 9, 0.45) 75%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 22px rgba(201, 162, 39, 0.3);
+      animation: floatSoft 4s ease-in-out infinite;
+    }
+
+    .mantra-line {
+      font-size: 0.88rem;
+      color: var(--gold-light);
+      letter-spacing: 0.6px;
+    }
+
+    .shlok-cover {
+      font-size: 0.86rem;
+      line-height: 1.65;
+      color: #f9e8b8;
+      padding: 8px 12px;
+      border-top: 1px solid rgba(247, 228, 173, 0.28);
+      border-bottom: 1px solid rgba(247, 228, 173, 0.28);
+      width: 100%;
+    }
+
+    .pill-badge {
+      display: inline-block;
+      padding: 4px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--gold);
+      background: rgba(201, 162, 39, 0.15);
+      color: var(--gold-light);
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .couple-block {
+      margin: 4px 0;
+    }
+
+    .groom-name,
+    .bride-name {
+      font-size: 2rem;
+      line-height: 1.25;
+      color: #ffffff;
+      text-shadow: 0 3px 12px rgba(0, 0, 0, 0.35);
+    }
+
+    .sang-word {
+      display: block;
+      font-size: 1.05rem;
+      color: var(--gold-bright);
+      margin: 2px 0;
+    }
+
+    .cover-meta {
+      font-size: 0.88rem;
+      color: var(--gold-light);
+      font-weight: 500;
+    }
+
+    .countdown-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 4px 0;
+    }
+
+    .cd-item {
+      background: rgba(255, 250, 240, 0.08);
+      border: 1px solid rgba(247, 228, 173, 0.42);
+      border-radius: 10px;
+      padding: 8px 4px;
+    }
+
+    .cd-val {
+      display: block;
+      font-family: 'Rozha One', serif;
+      font-size: 1.35rem;
+      color: var(--gold-light);
+      line-height: 1.1;
+    }
+
+    .cd-unit {
+      font-size: 0.72rem;
+      color: #f3e2cc;
+    }
+
+    .btn-open-card {
+      margin-top: 4px;
+      padding: 11px 28px;
+      border-radius: 999px;
+      border: 1px solid #fff3cf;
+      background: linear-gradient(135deg, #c9a227 0%, #f2d582 50%, #c9a227 100%);
+      color: var(--maroon-deep);
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .btn-open-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    /* ================= SHARED PARCHMENT PAGE HEADERS ================= */
+    .p-head {
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .ganesh-mini {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 6px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold);
+      background: radial-gradient(circle, #fffdf7 0%, #f6e6c2 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .p-kicker {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #9b7212;
+      letter-spacing: 0.8px;
+    }
+
+    .p-title {
+      font-size: 1.65rem;
+      color: var(--maroon);
+      line-height: 1.25;
+    }
+
+    .p-divider {
+      width: 90px;
+      height: 1.5px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 6px auto 0;
+    }
+
+    /* ================= PAGE 2: NIMANTRAN ================= */
+    .invite-note {
+      text-align: center;
+      font-size: 0.86rem;
+      line-height: 1.65;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+
+    .paksh-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+      justify-content: center;
+    }
+
+    .paksh-box {
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(201, 162, 39, 0.6);
+      border-radius: 12px;
+      padding: 14px 14px;
+      text-align: center;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .paksh-box:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(94, 11, 21, 0.08);
+    }
+
+    .paksh-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--maroon);
+      border-bottom: 1.5px solid var(--gold);
+      padding-bottom: 1px;
+      margin-bottom: 5px;
+    }
+
+    .paksh-name {
+      font-size: 1.38rem;
+      color: var(--maroon);
+      line-height: 1.25;
+      margin-bottom: 4px;
+    }
+
+    .paksh-desc {
+      font-size: 0.83rem;
+      line-height: 1.55;
+      color: var(--ink);
+    }
+
+    .blank-field {
+      color: #8c5a0d;
+      font-style: italic;
+    }
+
+    .shlok-bottom {
+      text-align: center;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(201, 162, 39, 0.65);
+      font-size: 0.8rem;
+      color: var(--maroon);
+      line-height: 1.5;
+    }
+
+    /* ================= PAGE 3: KARYAKRAM & VENUE ================= */
+    .events-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      margin-bottom: 14px;
+    }
+
+    .event-card {
+      background: #ffffff;
+      border: 1px solid rgba(201, 162, 39, 0.55);
+      border-left: 4px solid var(--maroon);
+      border-radius: 12px;
+      padding: 12px 14px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .event-card:hover {
+      transform: translateX(3px);
+      box-shadow: 0 8px 18px rgba(94, 11, 21, 0.08);
+    }
+
+    .event-date {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #9b7212;
+    }
+
+    .event-name {
+      font-size: 1.24rem;
+      color: var(--maroon);
+      line-height: 1.3;
+    }
+
+    .event-time {
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+
+    .event-card.featured {
+      background: linear-gradient(135deg, #5e0b15 0%, #34040a 100%);
+      border: 1.5px solid var(--gold);
+      border-left: 4px solid var(--gold-bright);
+    }
+
+    .event-card.featured .event-date {
+      color: var(--gold-light);
+    }
+
+    .event-card.featured .event-name {
+      color: #f4c95d;
+    }
+
+    .event-card.featured .event-time {
+      color: #f5e6d3;
+    }
+
+    .venue-panel {
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid rgba(201, 162, 39, 0.65);
+      border-radius: 12px;
+      padding: 13px 14px;
+      text-align: center;
+    }
+
+    .venue-panel strong {
+      color: var(--maroon);
+      font-size: 0.9rem;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .venue-panel p {
+      font-size: 0.83rem;
+      color: var(--ink);
+      line-height: 1.5;
+    }
+
+    .venue-btns {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .mini-link {
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .mini-link.maroon {
+      background: var(--maroon);
+      color: var(--gold-light);
+      border: 1px solid var(--gold);
+    }
+
+    .mini-link.outline {
+      background: #ffffff;
+      color: var(--maroon);
+      border: 1px solid var(--gold);
+    }
+
+    .mini-link:hover {
+      transform: translateY(-1px);
+    }
+
+    /* ================= PAGE 4: PARIVAR & CREDIT ================= */
+    .family-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      margin-bottom: 12px;
+    }
+
+    .fam-card {
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid rgba(201, 162, 39, 0.5);
+      border-bottom: 2.5px solid var(--gold);
+      border-radius: 10px;
+      padding: 9px 8px;
+      text-align: center;
+      transition: transform 0.22s ease;
+    }
+
+    .fam-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .fam-role {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #9b7212;
+      margin-bottom: 2px;
+    }
+
+    .fam-name {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--maroon);
+      line-height: 1.4;
+    }
+
+    .bal-box {
+      background: linear-gradient(135deg, #fff9ec, #f8e8c8);
+      border: 1.5px dashed var(--gold);
+      border-radius: 10px;
+      padding: 11px 12px;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .bal-box h4 {
+      color: var(--maroon);
+      font-size: 1.1rem;
+      margin-bottom: 2px;
+    }
+
+    .bal-box p {
+      font-size: 0.8rem;
+      color: var(--ink);
+    }
+
+    .bal-kids {
+      margin-top: 4px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: var(--maroon);
+    }
+
+    /* Clean Compact Credit Box */
+    .credit-box {
+      background: linear-gradient(135deg, #4b0710, #2d0409);
+      border: 1px solid var(--gold);
+      border-radius: 10px;
+      padding: 10px 12px;
+      text-align: center;
+      color: #f5e6d3;
+    }
+
+    .credit-main {
+      font-size: 0.84rem;
+    }
+
+    .credit-main span {
+      color: var(--gold-light);
+      font-weight: 700;
+    }
+
+    .credit-phone {
+      display: inline-block;
+      margin-top: 2px;
+      color: var(--gold-bright);
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 600;
+      letter-spacing: 0.6px;
+    }
+
+    .credit-sub {
+      margin-top: 4px;
+      padding-top: 4px;
+      border-top: 1px dashed rgba(247, 228, 173, 0.28);
+      font-size: 0.72rem;
+      color: #dec9ac;
+    }
+
+    /* ================= PREV / NEXT PAGER BAR ================= */
+    .pager-bar {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2px 2px;
+    }
+
+    .pager-btn {
+      padding: 8px 18px;
+      border-radius: 12px;
+      background: rgba(30, 3, 7, 0.72);
+      border: 1px solid rgba(201, 162, 39, 0.55);
+      color: #fffaf0;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .pager-btn:hover:not(:disabled) {
+      background: rgba(201, 162, 39, 0.18);
+      border-color: var(--gold-light);
+      color: var(--gold-light);
+      transform: translateY(-1px);
+    }
+
+    .pager-btn:disabled {
+      opacity: 0.42;
+      border-color: rgba(201, 162, 39, 0.28);
+      cursor: not-allowed;
+    }
+
+    .pager-count {
+      color: var(--gold-bright);
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    /* ================= BOTTOM ACTION BAR ================= */
+    .action-bar {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .act-btn {
+      flex: 1 1 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .act-btn.primary {
+      background: linear-gradient(135deg, #c9a227 0%, #f1d47e 55%, #c9a227 100%);
+      color: var(--maroon-deep);
+      border: 1px solid #fff3cf;
+    }
+
+    .act-btn.secondary {
+      background: rgba(30, 3, 7, 0.75);
+      color: var(--gold-light);
+      border: 1px solid rgba(247, 228, 173, 0.45);
+    }
+
+    .act-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: #240307;
+      color: var(--gold-light);
+      border: 1px solid var(--gold);
+      padding: 9px 20px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s ease;
+      z-index: 999;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    @media (max-width: 420px) {
+      .groom-name,
+      .bride-name {
+        font-size: 1.72rem;
+      }
+
+      .family-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .tab-btn {
+        font-size: 0.8rem;
+        padding: 8px 4px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Subtle Rotating Devotional Lotus Mandala Background -->
+  <svg class="bg-mandala" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <circle cx="120" cy="120" r="114" stroke="#f7e4ad" stroke-width="0.8" stroke-dasharray="4 4"/>
+    <circle cx="120" cy="120" r="96" stroke="#f7e4ad" stroke-width="1"/>
+    <circle cx="120" cy="120" r="74" stroke="#f7e4ad" stroke-width="0.7" stroke-dasharray="2 4"/>
+    <circle cx="120" cy="120" r="50" stroke="#f7e4ad" stroke-width="0.9"/>
+    <g stroke="#f7e4ad" stroke-width="0.85">
+      <path d="M120 10 C128 38, 130 52, 120 70 C110 52, 112 38, 120 10 Z"/>
+      <path d="M120 230 C128 202, 130 188, 120 170 C110 188, 112 202, 120 230 Z"/>
+      <path d="M10 120 C38 112, 52 110, 70 120 C52 130, 38 128, 10 120 Z"/>
+      <path d="M230 120 C202 112, 188 110, 170 120 C188 130, 202 128, 230 120 Z"/>
+      <path d="M42 42 C66 56, 76 66, 84 84 C66 76, 56 66, 42 42 Z"/>
+      <path d="M198 198 C174 184, 164 174, 156 156 C174 164, 184 174, 198 198 Z"/>
+      <path d="M198 42 C184 66, 174 76, 156 84 C164 66, 174 56, 198 42 Z"/>
+      <path d="M42 198 C56 174, 66 164, 84 156 C76 174, 66 184, 42 198 Z"/>
+    </g>
+  </svg>
+
+  <main class="stage">
+    <!-- 4 Named Hindi Navigation Tabs -->
+    <nav class="tab-bar" aria-label="कार्ड पेज">
+      <button class="tab-btn active" data-page="0">मुखपृष्ठ</button>
+      <button class="tab-btn" data-page="1">निमंत्रण</button>
+      <button class="tab-btn" data-page="2">कार्यक्रम</button>
+      <button class="tab-btn" data-page="3">परिवार</button>
+    </nav>
+
+    <!-- 3D Tilt Digital Card -->
+    <div class="card-perspective">
+      <div class="digital-card" id="digitalCard">
+
+        <!-- ================= PAGE 1: COVER ================= -->
+        <section class="card-page page-maroon active" data-index="0">
+          <div class="page-inner">
+            <span class="corner tl"></span>
+            <span class="corner tr"></span>
+            <span class="corner bl"></span>
+            <span class="corner br"></span>
+
+            <div class="cover-content">
+              <!-- Modern Line-Art Ganesh Ji (Golden) -->
+              <div class="ganesh-hero-wrap" aria-label="श्री गणेशाय नमः">
+                <svg width="54" height="54" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <linearGradient id="gGold" x1="20" y1="10" x2="100" y2="110" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#fff6d6"/>
+                      <stop offset="50%" stop-color="#f0d27a"/>
+                      <stop offset="100%" stop-color="#c9a227"/>
+                    </linearGradient>
+                  </defs>
+                  <path d="M47 32 C50 22, 56 17, 60 13 C64 17, 70 22, 73 32" stroke="url(#gGold)" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M43 37 C52 33, 68 33, 77 37" stroke="url(#gGold)" stroke-width="2.5" stroke-linecap="round"/>
+                  <circle cx="60" cy="10" r="2.2" fill="#fff6d6"/>
+                  <path d="M60 40 L60 46" stroke="#fff6d6" stroke-width="2.2" stroke-linecap="round"/>
+                  <path d="M55 43 C58 45, 62 45, 65 43" stroke="#fff6d6" stroke-width="1.8" stroke-linecap="round"/>
+                  <path d="M44 45 C26 42, 20 55, 24 68 C27 77, 37 78, 44 71" stroke="url(#gGold)" stroke-width="2.6" stroke-linecap="round"/>
+                  <path d="M76 45 C94 42, 100 55, 96 68 C93 77, 83 78, 76 71" stroke="url(#gGold)" stroke-width="2.6" stroke-linecap="round"/>
+                  <path d="M47 54 C50 51.5, 53.5 51.5, 56 54" stroke="url(#gGold)" stroke-width="2.2" stroke-linecap="round"/>
+                  <path d="M64 54 C66.5 51.5, 70 51.5, 73 54" stroke="url(#gGold)" stroke-width="2.2" stroke-linecap="round"/>
+                  <path d="M45 43 C48 37, 72 37, 75 43 C78 52, 73 61, 66 66 C61 70, 58 78, 56 85 C54 93, 45 96, 40 91 C36 87, 39 81, 44 82" stroke="url(#gGold)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M47 68 C45 72, 43 74, 41 75" stroke="#fff6d6" stroke-width="2.2" stroke-linecap="round"/>
+                  <path d="M73 68 C75 72, 77 74, 79 75" stroke="#fff6d6" stroke-width="2.2" stroke-linecap="round"/>
+                  <path d="M38 103 C50 99, 70 99, 82 103" stroke="url(#gGold)" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </div>
+
+              <div class="mantra-line font-shlok">॥ श्री गणेशाय नमः ॥ &nbsp;|&nbsp; ॥ श्री कुलदेवताय नमः ॥</div>
+
+              <div class="shlok-cover font-shlok">
+                वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ।<br />
+                निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा॥
+              </div>
+
+              <span class="pill-badge">शुभ विवाह निमंत्रण</span>
+
+              <div class="couple-block">
+                <div class="groom-name font-royal">आयुष्मान रवि कश्यप</div>
+                <span class="sang-word font-royal">संग</span>
+                <div class="bride-name font-royal">आयुष्मती [दुल्हन का नाम]</div>
+              </div>
+
+              <div class="cover-meta">शुक्रवार, 12 मार्च 2027 • पिपरी खुर्द, नगर उंटारी, झारखंड</div>
+
+              <div class="countdown-grid" id="countdown">
+                <div class="cd-item"><span class="cd-val" id="days">00</span><span class="cd-unit">दिन</span></div>
+                <div class="cd-item"><span class="cd-val" id="hours">00</span><span class="cd-unit">घंटे</span></div>
+                <div class="cd-item"><span class="cd-val" id="minutes">00</span><span class="cd-unit">मिनट</span></div>
+                <div class="cd-item"><span class="cd-val" id="seconds">00</span><span class="cd-unit">सेकंड</span></div>
+              </div>
+
+              <button class="btn-open-card" id="openInviteBtn">निमंत्रण पत्र</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= PAGE 2: NIMANTRAN ================= -->
+        <section class="card-page page-parchment" data-index="1">
+          <div class="page-inner">
+            <span class="corner tl"></span>
+            <span class="corner tr"></span>
+            <span class="corner bl"></span>
+            <span class="corner br"></span>
+
+            <div>
+              <div class="p-head">
+                <div class="ganesh-mini" aria-hidden="true">
+                  <svg width="38" height="38" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M47 32 C50 22, 56 17, 60 13 C64 17, 70 22, 73 32" stroke="#5e0b15" stroke-width="3.2" stroke-linecap="round"/>
+                    <path d="M43 37 C52 33, 68 33, 77 37" stroke="#c9a227" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M44 45 C26 42, 20 55, 24 68 C27 77, 37 78, 44 71" stroke="#5e0b15" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M76 45 C94 42, 100 55, 96 68 C93 77, 83 78, 76 71" stroke="#5e0b15" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M45 43 C48 37, 72 37, 75 43 C78 52, 73 61, 66 66 C61 70, 58 78, 56 85 C54 93, 45 96, 40 91 C36 87, 39 81, 44 82" stroke="#5e0b15" stroke-width="3.4" stroke-linecap="round"/>
+                    <path d="M38 103 C50 99, 70 99, 82 103" stroke="#c9a227" stroke-width="2.6" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                <div class="p-kicker font-shlok">॥ श्री गणेशाय नमः ॥</div>
+                <h2 class="p-title font-royal">स्नेह निमंत्रण</h2>
+                <div class="p-divider"></div>
+              </div>
+
+              <p class="invite-note">
+                <strong>मान्यवर,</strong><br />
+                परमपिता परमेश्वर की असीम अनुकम्पा से हमारे यहाँ शुभ विवाह के मांगलिक कार्यक्रमों का आयोजन सुनिश्चित हुआ है। आप सपरिवार पधारकर वर-वधू को स्नेहिल आशीर्वाद प्रदान करें।
+              </p>
+            </div>
+
+            <div class="paksh-stack">
+              <div class="paksh-box">
+                <span class="paksh-tag">वर पक्ष</span>
+                <div class="paksh-name font-royal">आयुष्मान रवि कश्यप</div>
+                <div class="paksh-desc">
+                  (सबसे छोटे एवं लाडले सुपुत्र: श्रीमती यशोदा देवी एवं श्री राम चंद्र राम)<br />
+                  निवासी: पिपरी खुर्द, नगर उंटारी, झारखंड
+                </div>
+              </div>
+
+              <div class="paksh-box">
+                <span class="paksh-tag">वधू पक्ष</span>
+                <div class="paksh-name font-royal">आयुष्मती <span class="blank-field">[दुल्हन का नाम]</span></div>
+                <div class="paksh-desc">
+                  (सुपुत्री: श्रीमती <span class="blank-field">[माता का नाम]</span> एवं श्री <span class="blank-field">[पिता का नाम]</span>)<br />
+                  निवासी: <span class="blank-field">[गाँव/मोहल्ला, जिला]</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="shlok-bottom font-shlok">
+              मंगलं भगवान विष्णुः, मंगलं गरुडध्वजः।<br />
+              मंगलं पुण्डरीकाक्षः, मंगलाय तनो हरिः॥
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= PAGE 3: KARYAKRAM & VENUE ================= -->
+        <section class="card-page page-parchment" data-index="2">
+          <div class="page-inner">
+            <span class="corner tl"></span>
+            <span class="corner tr"></span>
+            <span class="corner bl"></span>
+            <span class="corner br"></span>
+
+            <div>
+              <div class="p-head">
+                <div class="p-kicker">शुभ मुहूर्त</div>
+                <h2 class="p-title font-royal">मांगलिक कार्यक्रम</h2>
+                <div class="p-divider"></div>
+              </div>
+
+              <div class="events-list">
+                <div class="event-card">
+                  <div class="event-date">बुधवार, 10 मार्च 2027</div>
+                  <div class="event-name font-royal">शुभ तिलक</div>
+                  <div class="event-time">सायं 6:00 बजे — निवास स्थान, पिपरी खुर्द</div>
+                </div>
+
+                <div class="event-card">
+                  <div class="event-date">गुरुवार, 11 मार्च 2027</div>
+                  <div class="event-name font-royal">मण्डप एवं प्रीतिभोज (मण्डप भोज)</div>
+                  <div class="event-time">रात्रि 7:00 बजे से आपके आगमन तक</div>
+                </div>
+
+                <div class="event-card featured">
+                  <div class="event-date">शुक्रवार, 12 मार्च 2027</div>
+                  <div class="event-name font-royal">शुभ विवाह (बारात प्रस्थान / पाणिग्रहण)</div>
+                  <div class="event-time">सायं 7:00 बजे</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="venue-panel">
+              <strong>विवाह स्थल एवं संपर्क सूत्र</strong>
+              <p>ग्राम: पिपरी खुर्द, नगर उंटारी, जिला गढ़वा, झारखंड (निवास स्थान)</p>
+              <p style="font-weight: 600; color: var(--maroon); margin-top: 2px;">दर्शनाभिलाषी व विनीत: समस्त चंद्रवंशी परिवार</p>
+
+              <div class="venue-btns">
+                <a class="mini-link maroon" href="https://www.google.com/maps/search/?api=1&query=Pipari+Khurd+Nagar+Untari+Jharkhand" target="_blank" rel="noopener">
+                  Google Maps दिशा
+                </a>
+                <a class="mini-link outline" href="tel:7007738026">
+                  📞 7007738026
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= PAGE 4: PARIVAR & CREDIT ================= -->
+        <section class="card-page page-parchment" data-index="3">
+          <div class="page-inner">
+            <span class="corner tl"></span>
+            <span class="corner tr"></span>
+            <span class="corner bl"></span>
+            <span class="corner br"></span>
+
+            <div>
+              <div class="p-head">
+                <div class="p-kicker">स्नेही परिजन</div>
+                <h2 class="p-title font-royal">हमारा चंद्रवंशी परिवार</h2>
+                <div class="p-divider"></div>
+              </div>
+
+              <div class="family-grid">
+                <div class="fam-card">
+                  <div class="fam-role">माता-पिता</div>
+                  <div class="fam-name">श्री राम चंद्र राम एवं श्रीमती यशोदा देवी</div>
+                </div>
+
+                <div class="fam-card">
+                  <div class="fam-role">चाचा-चाची</div>
+                  <div class="fam-name">श्री पिंटू राम एवं श्रीमती पमिला</div>
+                </div>
+
+                <div class="fam-card">
+                  <div class="fam-role">चाचा-चाची</div>
+                  <div class="fam-name">श्री <span class="blank-field">[चाचा जी]</span> एवं श्रीमती <span class="blank-field">[चाची जी]</span></div>
+                </div>
+
+                <div class="fam-card">
+                  <div class="fam-role">बड़े भाई एवं भाभी</div>
+                  <div class="fam-name">श्री राकेश एवं श्रीमती आरती</div>
+                </div>
+
+                <div class="fam-card">
+                  <div class="fam-role">मंझले भाई एवं भाभी</div>
+                  <div class="fam-name">श्री अखिलेश एवं श्रीमती मनीषा</div>
+                </div>
+
+                <div class="fam-card">
+                  <div class="fam-role">बहन एवं जीजाजी</div>
+                  <div class="fam-name">श्रीमती सुजीता एवं श्री अनिल</div>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div class="bal-box">
+                <h4 class="font-royal">बाल मनुहार</h4>
+                <p>“हमारे प्यारे मामा और चाचा की शादी में जलूल-जलूल आना!”</p>
+                <div class="bal-kids">
+                  अंतरा, वेदांत एवं <span class="blank-field">[छोटे भाई के बेटे का नाम]</span>
+                </div>
+              </div>
+
+              <!-- Clean Compact Credit Box -->
+              <div class="credit-box">
+                <div class="credit-main">Created by <span>Shubham</span> (दूल्हे का भाई)</div>
+                <a href="tel:8953102852" class="credit-phone">📞 8953102852</a>
+                <div class="credit-sub">ऐसे ही डिजिटल कार्ड बनवाने के लिए संपर्क करें</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+
+    <!-- Prev / Counter / Next Bar -->
+    <div class="pager-bar">
+      <button class="pager-btn" id="prevBtn" disabled>← पिछला</button>
+      <span class="pager-count" id="pageCounter">1 / 4</span>
+      <button class="pager-btn" id="nextBtn">अगला →</button>
+    </div>
+
+    <!-- Bottom Action Buttons -->
+    <div class="action-bar">
+      <button class="act-btn primary" id="downloadPageBtn">यह पेज डाउनलोड करें (PNG)</button>
+      <a class="act-btn secondary" id="whatsappBtn" target="_blank" rel="noopener">WhatsApp शेयर</a>
+      <button class="act-btn secondary" id="copyBtn">लिंक कॉपी</button>
+    </div>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const pages = document.querySelectorAll(".card-page");
+    const tabs = document.querySelectorAll(".tab-btn");
+    const digitalCard = document.getElementById("digitalCard");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const pageCounter = document.getElementById("pageCounter");
+    let currentPage = 0;
+
+    function goToPage(index) {
+      if (index < 0 || index >= pages.length) return;
+      currentPage = index;
+      pages.forEach((p, i) => p.classList.toggle("active", i === index));
+      tabs.forEach((t, i) => t.classList.toggle("active", i === index));
+      pageCounter.textContent = `${index + 1} / ${pages.length}`;
+      prevBtn.disabled = index === 0;
+      nextBtn.disabled = index === pages.length - 1;
+    }
+
+    tabs.forEach((btn) => {
+      btn.addEventListener("click", () => goToPage(Number(btn.dataset.page)));
+    });
+
+    prevBtn.addEventListener("click", () => goToPage(currentPage - 1));
+    nextBtn.addEventListener("click", () => goToPage(currentPage + 1));
+    document.getElementById("openInviteBtn").addEventListener("click", () => goToPage(1));
+
+    // Touch Swipe Support (Mobile)
+    let touchStartX = 0;
+    digitalCard.addEventListener("touchstart", (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    digitalCard.addEventListener("touchend", (e) => {
+      const diff = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(diff) > 45) {
+        if (diff < 0 && currentPage < pages.length - 1) goToPage(currentPage + 1);
+        if (diff > 0 && currentPage > 0) goToPage(currentPage - 1);
+      }
+    }, { passive: true });
+
+    // Subtle 3D Hover Tilt (Desktop Only)
+    if (window.matchMedia("(hover: hover)").matches) {
+      digitalCard.addEventListener("mousemove", (e) => {
+        const rect = digitalCard.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        digitalCard.style.transform = `rotateY(${x * 7}deg) rotateX(${-y * 7}deg)`;
+      });
+      digitalCard.addEventListener("mouseleave", () => {
+        digitalCard.style.transform = "rotateY(0deg) rotateX(0deg)";
+      });
+    }
+
+    // Live Countdown to 12 March 2027, 7:00 PM IST
+    const weddingTime = new Date("2027-03-12T19:00:00+05:30").getTime();
+    function updateCountdown() {
+      const diff = weddingTime - Date.now();
+      if (diff <= 0) {
+        document.getElementById("countdown").innerHTML =
+          '<div class="cd-item" style="grid-column:1/-1;"><span class="cd-val" style="font-size:1.1rem;">शुभ विवाह संपन्न</span></div>';
+        return;
+      }
+      document.getElementById("days").textContent = String(Math.floor(diff / 86400000)).padStart(2, "0");
+      document.getElementById("hours").textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, "0");
+      document.getElementById("minutes").textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, "0");
+      document.getElementById("seconds").textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, "0");
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // Toast Helper
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2500);
+    }
+
+    // WhatsApp Share
+    const waText =
+      "॥ श्री गणेशाय नमः ॥\nआयुष्मान रवि कश्यप के शुभ विवाह महोत्सव (12 मार्च 2027) में आप सपरिवार सादर आमंत्रित हैं।\nडिजिटल निमंत्रण कार्ड देखें: " +
+      window.location.href;
+    document.getElementById("whatsappBtn").href = "https://wa.me/?text=" + encodeURIComponent(waText);
+
+    // Copy Link
+    document.getElementById("copyBtn").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        showToast("लिंक कॉपी हो गया है!");
+      } catch {
+        showToast("कृपया ब्राउज़र से लिंक कॉपी करें।");
+      }
+    });
+
+    // Download Active Page as HD PNG
+    const pageNames = ["Mukhprishth", "Nimantran", "Karyakram", "Parivar"];
+    document.getElementById("downloadPageBtn").addEventListener("click", async () => {
+      const btn = document.getElementById("downloadPageBtn");
+      const activeEl = pages[currentPage];
+      const oldText = btn.textContent;
+
+      if (typeof html2canvas === "undefined") {
+        showToast("लाइब्रेरी लोड हो रही है, 2 सेकंड बाद प्रयास करें।");
+        return;
+      }
+
+      btn.textContent = "डाउनलोड हो रहा है...";
+      btn.disabled = true;
+      digitalCard.style.transform = "none";
+
+      try {
+        const canvas = await html2canvas(activeEl, {
+          scale: 2.5,
+          useCORS: true,
+          backgroundColor: currentPage === 0 ? "#34040a" : "#fbf2de"
+        });
+        const a = document.createElement("a");
+        a.download = `Ravi-Vivah-Card-${pageNames[currentPage]}.png`;
+        a.href = canvas.toDataURL("image/png");
+        a.click();
+        showToast("कार्ड पेज डाउनलोड हो गया!");
+      } catch {
+        showToast("डाउनलोड में समस्या आई, दोबारा प्रयास करें।");
+      } finally {
+        btn.textContent = oldText;
+        btn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
